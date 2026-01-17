@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecurePanel - Authentication</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="login-register">
+
+  <div id="app-container" class="container-box">
+    <div class="visual-left">
+      <div class="visual-overlay"></div>
+      <div class="visual-content">
+        <div class="brand-logo">
+          <div class="logo-icon"><i class="fa-solid fa-bolt"></i></div>
+          <div class="logo-text">SecurePanel</div>
+        </div>
+        <div class="badge"><i class="fa-solid fa-shield-check"></i> Enterprise Security</div>
+        <h2 id="visual-title">Akses Panel<br><span class="text-highlight">Lebih Aman.</span></h2>
+        <p id="visual-desc">Sistem verifikasi identitas otomatis untuk melindungi aset digital Anda dari akses ilegal.
+        </p>
+      </div>
+      <div class="circle-deco"></div>
+    </div>
+
+    <div class="form-right">
+      <div id="alert-container"></div>
+
+      <section id="login-section" class="auth-section">
+        <div class="form-header">
+          <h1>Selamat Datang</h1>
+          <p>Silakan masuk menggunakan kredensial Anda.</p>
+        </div>
+        <div class="input-group">
+          <label>Username</label>
+          <div class="input-wrapper">
+            <i class="fa-regular fa-user"></i>
+            <input type="text" id="login-username" placeholder="Username Anda">
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="login-password" placeholder="••••••••">
+          </div>
+        </div>
+        <button class="btn-primary" onclick="UI.login()">
+          <span>Masuk Sekarang</span> <i class="fa-solid fa-arrow-right-long"></i>
+        </button>
+        <div class="auth-footer">
+          <p>Belum punya akun?</p>
+          <a href="#" onclick="UI.switchPage('register')" class="link-switch">Daftar Akun Baru</a>
+        </div>
+      </section>
+
+      <section id="register-section" class="auth-section" style="display:none;">
+        <div class="form-header">
+          <h1>Daftar Akun</h1>
+          <p>Lengkapi formulir di bawah ini.</p>
+        </div>
+        <div class="input-group">
+          <label>Username</label>
+          <div class="input-wrapper">
+            <i class="fa-regular fa-user"></i>
+            <input type="text" id="reg-username" placeholder="Contoh: user_baru">
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Email</label>
+          <div class="input-wrapper">
+            <i class="fa-regular fa-envelope"></i>
+            <input type="email" id="reg-email" placeholder="nama@email.com">
+          </div>
+        </div>
+        <div class="input-group">
+          <label>Password</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="reg-password" placeholder="Min. 6 karakter">
+          </div>
+        </div>
+        <button class="btn-primary" onclick="UI.register()">
+          <span>Daftar Sekarang</span> <i class="fa-solid fa-user-plus"></i>
+        </button>
+        <div class="auth-footer">
+          <p>Sudah punya akun?</p>
+          <a href="#" onclick="UI.switchPage('login')" class="link-switch">Masuk ke Akun</a>
+        </div>
+      </section>
+
+      <section id="otp-section" class="auth-section" style="display:none;">
+        <div class="form-header text-center">
+          <div class="otp-icon-box"><i class="fa-solid fa-envelope-open-text"></i></div>
+          <h1>Verifikasi OTP</h1>
+          <p>Masukkan kode 6-digit yang dikirim ke email Anda.</p>
+        </div>
+        <div class="input-group">
+          <input type="text" id="otp-code" maxlength="6" class="otp-input" placeholder="000000">
+        </div>
+        <button class="btn-primary" onclick="UI.verifyOtp()">
+          Verifikasi Keamanan <i class="fa-solid fa-shield-check"></i>
+        </button>
+        <button class="btn-ghost" onclick="UI.resendOtp()">
+          <i class="fa-solid fa-rotate-right"></i> Kirim Ulang Kode
+        </button>
+      </section>
+    </div>
+  </div>
+
+  <div id="dashboard-section" style="display:none;">
+    <nav class="dash-nav">
+      <div class="brand-logo dark">
+        <div class="logo-icon"><i class="fa-solid fa-bolt"></i></div>
+        <div class="logo-text">SecurePanel</div>
+      </div>
+      <div class="nav-actions">
+        <button onclick="UI.logout()" class="btn-logout">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i> <span>Keluar</span>
+        </button>
+      </div>
+    </nav>
+
+    <main class="dash-content">
+      <header class="welcome-hero">
+        <div class="hero-text">
+          <span class="hero-tag">Verified Session</span>
+          <h1 id="user-welcome">Halo, User!</h1>
+          <p>Aset digital Anda terlindungi dengan enkripsi tingkat tinggi.</p>
+        </div>
+        <div class="hero-img"><i class="fa-solid fa-user-shield"></i></div>
+      </header>
+
+      <div class="stat-grid">
+        <div class="info-card">
+          <div class="icon-wrapper bg-indigo"><i class="fa-solid fa-fingerprint"></i></div>
+          <div class="card-body">
+            <p class="stat-label">Username</p>
+            <h3 id="stat-username">-</h3>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="icon-wrapper bg-emerald"><i class="fa-solid fa-circle-check"></i></div>
+          <div class="card-body">
+            <p class="stat-label">Status</p>
+            <h3 class="status-verified">Terverifikasi</h3>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="icon-wrapper bg-amber"><i class="fa-solid fa-envelope"></i></div>
+          <div class="card-body">
+            <p class="stat-label">Email Terhubung</p>
+            <h3 id="stat-email" class="truncate-text" title="Email Lengkap">-</h3>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/ui.js"></script>
+  <script>
+    window.onload = () => { if (Auth.token) UI.showMe(); };
+  </script>
+</body>
+
+</html>
